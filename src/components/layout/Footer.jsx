@@ -85,6 +85,11 @@ export default function Footer() {
                 Kontak
             </Link>
             </li>
+            <li>
+            <Link to="/faq" className="hover:text-white hover:underline transition">
+                Pusat Bantuan
+            </Link>
+            </li>
         </ul>
         </div>
 

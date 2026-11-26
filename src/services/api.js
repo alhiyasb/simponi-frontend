@@ -729,6 +729,22 @@ export async function getNews({ limit = 6 } = {}) {
   return Array.isArray(payload?.items) ? payload.items : [];
 }
 
+export async function getFAQs() {
+  const response = await fetch(`${BASE_URL_V1}/faqs`, {
+    headers: {
+      Accept: "application/json",
+      ...NGROK_HEADERS,
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(data, "Gagal memuat Pusat Bantuan."));
+  }
+
+  return Array.isArray(data) ? data : [];
+}
+
 export async function getPernikahanDini(params) {
   return fetchStatistik("pernikahan-dini", params);
 }
@@ -773,6 +789,51 @@ export async function getRingkasan(params) {
 /* =========================================================
    ADMIN PEMPROV - MANAJEMEN PETUGAS
 ========================================================= */
+
+/* FAQ MANAGEMENT */
+export async function getAdminFAQs() {
+  const response = await authFetch(`${BASE_URL_V1}/admin/faqs`);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(data, "Gagal mengambil daftar FAQ."));
+  }
+
+  return Array.isArray(data) ? data : [];
+}
+
+export async function saveAdminFAQ(payload, id = null) {
+  const response = await authFetch(
+    id
+      ? `${BASE_URL_V1}/admin/faqs/${id}`
+      : `${BASE_URL_V1}/admin/faqs`,
+    {
+      method: id ? "PUT" : "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    }
+  );
+  const data = response.status === 204 ? null : await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(data, "Gagal menyimpan FAQ."));
+  }
+
+  return data;
+}
+
+export async function deleteAdminFAQ(id) {
+  const response = await authFetch(`${BASE_URL_V1}/admin/faqs/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(getErrorMessage(data, "Gagal menghapus FAQ."));
+  }
+}
 
 /* GET /api/v1/admin/officers */
 export async function getAdminOfficers() {

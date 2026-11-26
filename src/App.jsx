@@ -20,6 +20,7 @@ import ReportDetailPage from "./pages/Tracking/ReportDetail";
 import Unauthorized from "./pages/Unauthorized";
 import StatistikPublikPage from "./pages/Statistik/StatistikPublikPage";
 import BeritaPage from "./pages/Berita/BeritaPage";
+import FAQPage from "./pages/FAQ/FAQPage";
 
 // ================================
 // ADMIN PEMPROV
@@ -29,6 +30,7 @@ import AdminPemprovProfil from "./pages/AdminPemprov/AdminPemprovProfil";
 import AdminPetugasPage from "./pages/AdminPemprov/AdminPetugasPage";
 import RaporKabupaten from "./pages/AdminPemprov/RaporKabupaten";
 import EksporData from "./pages/AdminPemprov/EksporData";
+import AdminFAQPage from "./pages/AdminPemprov/AdminFAQPage";
 
 // ================================
 // ADMIN PEMDA
@@ -52,6 +54,7 @@ function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/faq" element={<FAQPage />} />
       <Route path="/unauthorized" element={<Unauthorized />} />
       <Route path="/statistik" element={<StatistikPublikPage />} />
       <Route path="/berita" element={<BeritaPage />} />
@@ -95,6 +98,7 @@ function AppRoutes() {
         <Route path="/admin/pemprov" element={<AdminPemprovDashboard />} />
         <Route path="/admin/pemprov/profil" element={<AdminPemprovProfil />} />
         <Route path="/admin/pemprov/petugas" element={<AdminPetugasPage />} />
+        <Route path="/admin/pemprov/faq" element={<AdminFAQPage />} />
         <Route path="/admin/pemprov/rapor" element={<RaporKabupaten />} />
         <Route path="/admin/pemprov/ekspor" element={<EksporData />} />
         <Route path="/data-provinsi" element={<DataProvinsiPage />} />
