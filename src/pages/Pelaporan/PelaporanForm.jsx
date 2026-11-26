@@ -122,7 +122,8 @@ const steps = [
 ];
 
 const inputClass =
-  "w-full rounded-2xl border border-slate-200 bg-white px-3 py-3 text-slate-800 shadow-sm outline-none transition focus:border-[#0071FA] focus:ring-4 focus:ring-blue-100";
+
+  "w-full rounded-2xl border border-slate-200 bg-white px-3 py-3 text-slate-800 shadow-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100";
 
 const errorClass = "mt-1 text-sm text-red-500";
 
@@ -1435,7 +1436,7 @@ lokasi_kecamatan_desa: [
 
           <div className="sm:col-span-2">
 
-            <div className="mb-4 rounded-2xl bg-[#111827]/5 p-3 text-sm text-slate-700 ring-1 ring-[#111827]/15">
+            <div className="mb-4 rounded-2xl bg-[#0071fa]/5 p-3 text-sm text-slate-700 ring-1 ring-[#0071fa]/15">
 
               Pastikan data pelapor akurat agar proses
 
@@ -1763,7 +1764,7 @@ lokasi_kecamatan_desa: [
 
                 }
 
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0071FA] focus:ring-[#0071FA]"
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-red-600 focus:ring-red-500"
 
               />
 
@@ -3019,23 +3020,17 @@ lokasi_kecamatan_desa: [
 
       {/* BACKGROUND */}
 
-      <div className="absolute inset-0 bg-white" />
-
-      <div className="absolute right-0 top-4 h-96 w-96 rounded-full bg-slate-100 blur-3xl" />
-
-      <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-slate-100 blur-3xl" />
-
       <div className="relative mx-auto w-full max-w-[1400px]">
 
         {/* HERO */}
 
-        <div className="mb-8 overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#0071FA_0%,#005FCC_100%)] p-6 text-white shadow-[0_25px_70px_rgba(0,113,250,0.25)] md:p-8">
+        <div className="mb-8 overflow-hidden rounded-[32px] bg-[#0071fa] p-6 text-white shadow-[0_25px_70px_rgba(0,113,250,0.20)] md:p-8">
 
           <div className="relative isolate overflow-hidden rounded-[28px] border border-white/15 bg-white/5 p-4 md:p-6">
 
             <div className="absolute -left-10 top-6 h-32 w-32 rounded-full bg-white/10 blur-3xl" />
 
-            <div className="absolute -right-8 bottom-0 h-28 w-28 rounded-full bg-red-300/20 blur-3xl" />
+            <div className="absolute -right-8 bottom-0 h-28 w-28 rounded-full bg-white/10 blur-3xl" />
 
             <div className="absolute right-8 top-10 h-16 w-16 rounded-2xl border border-white/15 bg-white/5" />
 
@@ -3045,8 +3040,7 @@ lokasi_kecamatan_desa: [
 
               <div className="max-w-xl">
 
-
-                <h1 className="mt-4 text-3xl font-black tracking-tight md:text-4xl">
+                            <h1 className="mt-4 text-3xl font-black tracking-tight md:text-4xl">
 
                   Ajukan laporan dengan aman & cepat
 
@@ -3106,7 +3100,7 @@ lokasi_kecamatan_desa: [
 
                   <div className="space-y-3 text-center">
 
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0071FA] shadow-lg">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0071fa] shadow-lg">
 
                       <svg
 
@@ -3179,10 +3173,14 @@ lokasi_kecamatan_desa: [
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
 
                       isActive
-  ? "bg-white text-[#0071FA] shadow-lg shadow-blue-900/20"
-  : isDone
-    ? "bg-[#0071FA] text-white"
-    : "bg-white/10 text-white/80"
+
+                        ? "bg-white text-[#0071fa] shadow-lg shadow-blue-900/20"
+
+                        : isDone
+
+                          ? "bg-[#0071fa] text-white"
+
+                          : "bg-white/10 text-white/80"
 
                     }`}
 
@@ -3206,7 +3204,7 @@ lokasi_kecamatan_desa: [
 
                       className={`truncate text-sm font-semibold ${
 
-                        isActive ? "text-white" : "text-blue-100"
+                        isActive ? "text-white" : "text-red-100"
 
                       }`}
 
@@ -3216,7 +3214,7 @@ lokasi_kecamatan_desa: [
 
                     </p>
 
-                    <p className="truncate text-xs text-blue-100/80">
+                    <p className="truncate text-xs text-red-100/80">
 
                       {step.caption}
 
@@ -3244,13 +3242,13 @@ lokasi_kecamatan_desa: [
 
         >
 
-          <div className="absolute -right-16 top-10 h-40 w-40 rounded-full bg-slate-100 blur-3xl" />
+          <div className="absolute -right-16 top-10 h-40 w-40 rounded-full bg-blue-100/60 blur-3xl" />
 
-          <div className="absolute -bottom-12 left-16 h-36 w-36 rounded-full bg-slate-100 blur-3xl" />
+          <div className="absolute -bottom-12 left-16 h-36 w-36 rounded-full bg-blue-100/60 blur-3xl" />
 
-          <div className="absolute left-10 top-6 h-28 w-28 rounded-full bg-slate-100 blur-3xl" />
+          <div className="absolute left-10 top-6 h-28 w-28 rounded-full bg-blue-50/70 blur-3xl" />
 
-          <div className="absolute inset-x-8 top-0 h-px bg-slate-200" />
+          <div className="absolute inset-x-8 top-0 h-px bg-blue-200" />
 
           {/* SUBMIT MESSAGE */}
 
@@ -3378,7 +3376,7 @@ lokasi_kecamatan_desa: [
 
               }}
 
-              className="relative z-10 rounded-[26px] bg-gradient-to-br from-slate-50 to-white p-4 ring-1 ring-slate-100 sm:p-6"
+              className="relative z-10 rounded-[26px] bg-white p-4 ring-1 ring-slate-100 sm:p-6"
 
             >
 
@@ -3386,7 +3384,7 @@ lokasi_kecamatan_desa: [
 
                 <div>
 
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#111827]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0071fa]">
 
                     Langkah {currentStep + 1}
 
@@ -3400,7 +3398,7 @@ lokasi_kecamatan_desa: [
 
                 </div>
 
-                <div className="w-fit rounded-full bg-[#111827]/5 px-3 py-1 text-xs font-medium text-[#dc2626]">
+                <div className="w-fit rounded-full bg-[#0071fa]/5 px-3 py-1 text-xs font-medium text-[#0071fa]">
 
                   {
 
@@ -3450,7 +3448,7 @@ lokasi_kecamatan_desa: [
 
                 onClick={goNext}
 
-                className="rounded-full bg-[#0071FA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,113,250,0.2)] transition hover:scale-[1.01] hover:bg-[#005FCC]"
+                className="rounded-full bg-[#0071fa] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,113,250,0.18)] transition hover:scale-[1.01] hover:bg-[#075fd5]"
 
               >
 
@@ -3466,7 +3464,9 @@ lokasi_kecamatan_desa: [
 
                 disabled={isSubmitting}
 
-                className="rounded-full bg-[#0071FA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,113,250,0.2)] transition hover:scale-[1.01] hover:bg-[#005FCC] disabled:cursor-not-allowed disabled:opacity-70">
+                className="rounded-full bg-[#dc2626] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(220,38,38,0.2)] transition hover:scale-[1.01] hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-70"
+
+              >
 
                 {isSubmitting
 

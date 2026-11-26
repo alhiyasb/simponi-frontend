@@ -14,7 +14,6 @@ const getMenuItems = (user, logout) => {
       ],
     },
     { label: 'Statistik', to: '/statistik' },
-    { label: 'Pusat Bantuan', to: '/faq' },
     { label: 'Kontak', to: '/contact' },
   ];
 

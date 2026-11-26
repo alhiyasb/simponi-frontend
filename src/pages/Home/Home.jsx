@@ -1,7 +1,9 @@
+
 import VisionSection from "../../components/landing/VisionSection";
 import MarqueeSection from "../../components/landing/MarqueeSection";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import FAQButton from "../../components/layout/FAQButton";
 
 import HeroSection from "../../components/landing/HeroSection";
 import ServiceSection from "../../components/landing/ServiceSection";
@@ -23,6 +25,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <FAQButton />
     </div>
   );
 }
