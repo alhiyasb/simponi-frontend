@@ -335,7 +335,7 @@ function ProfilePage() {
               PROFILE CARD
           ================================================= */}
 
-          <section className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.06)]">
+          <section className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white">
 
             <div className="relative p-6 sm:p-7">
 
@@ -345,7 +345,7 @@ function ProfilePage() {
 
                 <div className="relative">
 
-                  <div className="relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-[30px] border-[5px] border-white bg-black text-4xl font-black text-white shadow-[0_18px_45px_rgba(15,23,42,0.12)]">
+                  <div className="relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-[30px] border-[5px] border-white bg-[#0071FA] text-4xl font-black text-white">
 
                     {profile.photo ? (
                       <img
@@ -362,7 +362,7 @@ function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="absolute -bottom-2 -right-2 flex h-11 w-11 items-center justify-center rounded-2xl border-4 border-white bg-red-600 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-red-500"
+                    className="absolute -bottom-2 -right-2 flex h-11 w-11 items-center justify-center rounded-2xl border-4 border-white bg-[#0071FA] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#0056D6]"
                     title="Ubah foto profil"
                   >
                     <svg
@@ -412,11 +412,11 @@ function ProfilePage() {
 
                 {/* EMAIL */}
 
-                <div className="group/item rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-red-200 hover:bg-red-50/40">
+                <div className="group/item rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-[#0071FA] hover:bg-[#0071FA]/5">
 
                   <div className="flex items-center gap-3">
 
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 transition-transform duration-300 group-hover/item:scale-105">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0071FA]/10 text-[#0071FA] transition-transform duration-300 group-hover/item:scale-105">
                       <svg
                         className="h-4.5 w-4.5"
                         fill="none"
@@ -457,11 +457,11 @@ function ProfilePage() {
 
                 {/* PHONE */}
 
-                <div className="group/item rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-red-200 hover:bg-red-50/40">
+                <div className="group/item rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-[#0071FA] hover:bg-[#0071FA]/5">
 
                   <div className="flex items-center gap-3">
 
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-900 transition-transform duration-300 group-hover/item:scale-105">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#0071FA] transition-transform duration-300 group-hover/item:scale-105">
                       <svg
                         className="h-4.5 w-4.5"
                         fill="none"
@@ -494,7 +494,7 @@ function ProfilePage() {
 
                 {/* LAST LOGIN */}
 
-                <div className="group/item rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-red-200 hover:bg-red-50/40">
+                <div className="group/item rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-[#0071FA] hover:bg-[#0071FA]/5">
 
                   <div className="flex items-center gap-3">
 
@@ -547,7 +547,7 @@ function ProfilePage() {
 
                 <div className="flex gap-3">
 
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-red-600 shadow-sm">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0071FA]">
 
                     <svg
                       className="h-4 w-4"
@@ -602,7 +602,7 @@ function ProfilePage() {
               ACCOUNT INFORMATION
           ================================================= */}
 
-          <section className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+          <section className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white">
 
             <div className="relative p-6 sm:p-8">
 
@@ -632,7 +632,7 @@ function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => setIsEditing(true)}
-                    className="group/button inline-flex items-center justify-center gap-2 rounded-2xl bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-red-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-500 hover:shadow-xl"
+                    className="group/button inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0071FA] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0056D6]"
                   >
 
                     <svg
@@ -699,7 +699,7 @@ function ProfilePage() {
                         disabled={!isEditing}
                         className={`w-full rounded-2xl border px-4 py-3.5 text-sm font-medium outline-none transition-all duration-300 ${
                           isEditing
-                            ? 'border-red-200 bg-white text-slate-800 shadow-sm focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                            ? 'border-[#0071FA] bg-white text-slate-800 focus:border-[#0071FA] focus:ring-4 focus:ring-[#0071FA]/10'
                             : 'border-slate-200 bg-slate-50 text-slate-600'
                         }`}
                       />
@@ -771,7 +771,7 @@ function ProfilePage() {
                         disabled={!isEditing}
                         className={`w-full rounded-2xl border px-4 py-3.5 text-sm font-medium outline-none transition-all duration-300 ${
                           isEditing
-                            ? 'border-red-200 bg-white text-slate-800 shadow-sm focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                            ? 'border-[#0071FA] bg-white text-slate-800 focus:border-[#0071FA] focus:ring-4 focus:ring-[#0071FA]/10'
                             : 'border-slate-200 bg-slate-50 text-slate-600'
                         }`}
                       />
@@ -794,7 +794,7 @@ function ProfilePage() {
                         disabled={!isEditing}
                         className={`w-full rounded-2xl border px-4 py-3.5 text-sm font-medium outline-none transition-all duration-300 ${
                           isEditing
-                            ? 'border-red-200 bg-white text-slate-800 shadow-sm focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                            ? 'border-[#0071FA] bg-white text-slate-800 focus:border-[#0071FA] focus:ring-4 focus:ring-[#0071FA]/10'
                             : 'border-slate-200 bg-slate-50 text-slate-600'
                         }`}
                       />
@@ -824,7 +824,7 @@ function ProfilePage() {
 
                       <div className="flex items-center gap-3">
 
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 shadow-sm">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#0071FA]">
 
                           <svg
                             className="h-5 w-5"
@@ -872,7 +872,7 @@ function ProfilePage() {
                           disabled={!isEditing}
                           className={`w-full rounded-2xl border px-4 py-3 text-sm font-semibold outline-none transition-all duration-300 ${
                             isEditing
-                              ? 'border-red-200 bg-white text-slate-700 shadow-sm focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                              ? 'border-[#0071FA] bg-white text-slate-700 focus:border-[#0071FA] focus:ring-4 focus:ring-[#0071FA]/10'
                               : 'border-slate-200 bg-white text-slate-600'
                           }`}
                         >
@@ -951,7 +951,7 @@ function ProfilePage() {
 
                       <div className="flex items-center gap-3">
 
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600 shadow-sm">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0071FA]/10 text-[#0071FA]">
 
                           <svg
                             className="h-5 w-5"
@@ -978,7 +978,7 @@ function ProfilePage() {
 
                         <div>
 
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-red-600/80">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#0071FA]">
                             Status Akun
                           </p>
 
@@ -998,7 +998,7 @@ function ProfilePage() {
 
                       <div className="flex items-center gap-3">
 
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-500">
 
                           <svg
                             className="h-5 w-5"
@@ -1058,7 +1058,7 @@ function ProfilePage() {
 
                     <button
                       type="submit"
-                      className="group/save inline-flex items-center justify-center gap-2 rounded-2xl bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-500 hover:shadow-xl"
+                      className="group/save inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0071FA] px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0056D6]"
                     >
 
                       <svg
@@ -1091,7 +1091,7 @@ function ProfilePage() {
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 shadow-sm">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0071FA]/10 text-[#0071FA]">
 
                     <svg
                       className="h-4 w-4"
@@ -1142,7 +1142,7 @@ function ProfilePage() {
           </p>
 
           <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0071FA]" />
             <span>Sistem berjalan normal</span>
           </div>
 

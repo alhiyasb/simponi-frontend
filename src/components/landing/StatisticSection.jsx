@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getNews } from "../../services/api";
-import defaultNewsImage from "../../assets/images/seminar.jpeg";
+import newsImage1 from "../../assets/images/pernikahan-dini.jpeg";
+import newsImage2 from "../../assets/images/jabar1.png";
+import newsImage3 from "../../assets/images/jabar2.png";
+import newsImage4 from "../../assets/images/jabar3.png";
+import newsImage5 from "../../assets/images/jabar4.png";
+import newsImage6 from "../../assets/images/jabar5.jpg";
 
 const formatDate = (dateString) => {
   if (!dateString) return "Baru-baru ini";
@@ -23,6 +28,13 @@ const stripHtml = (text = "") =>
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+const newsFallbackImages = [newsImage1, newsImage2, newsImage3, newsImage4, newsImage5, newsImage6];
+
+const getNewsImage = (item, index) => {
+  if (item.image) return item.image;
+  return newsFallbackImages[index % newsFallbackImages.length];
+};
 
 export function NewsCardGrid({ items, loading, error, onRetry }) {
   if (loading) {
@@ -64,24 +76,25 @@ export function NewsCardGrid({ items, loading, error, onRetry }) {
 
   return (
     <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <article
           key={`${item.link}-${item.title}`}
-          className="group overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-[0_8px_20px_rgba(15,23,42,0.04)] transition duration-200 hover:-translate-y-1 hover:border-[#DC2626] hover:shadow-[0_14px_30px_rgba(15,23,42,0.08)]"
+          className="group overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-[0_8px_20px_rgba(15,23,42,0.04)] transition duration-200 hover:-translate-y-1 hover:border-[#0071FA] hover:shadow-[0_14px_30px_rgba(15,23,42,0.08)]"
         >
           <div className="relative h-[190px] overflow-hidden">
             <img
-              src={item.image || defaultNewsImage}
+              src={getNewsImage(item, index)}
               alt={item.title}
               className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
               onError={(event) => {
-                event.currentTarget.src = defaultNewsImage;
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = newsFallbackImages[index % newsFallbackImages.length];
               }}
             />
           </div>
 
           <div className="p-4">
-            <div className="flex items-center gap-2 text-[12px] text-[#6B7280] transition-colors group-hover:text-[#DC2626]">
+            <div className="flex items-center gap-2 text-[12px] text-[#6B7280] transition-colors group-hover:text-[#0071FA]">
               <span className="inline-flex h-4 w-4 items-center justify-center text-[12px]">🗓️</span>
               <span>{formatDate(item.published_at)}</span>
               <span className="mx-1">•</span>
@@ -89,7 +102,7 @@ export function NewsCardGrid({ items, loading, error, onRetry }) {
             </div>
 
             <h3
-              className="mt-3 text-[17px] font-bold leading-[1.45] text-[#111827] transition-colors group-hover:text-[#DC2626]"
+              className="mt-3 text-[17px] font-bold leading-[1.45] text-[#111827] transition-colors group-hover:text-[#0071FA]"
               style={{
                 display: "-webkit-box",
                 WebkitLineClamp: 2,
@@ -101,7 +114,7 @@ export function NewsCardGrid({ items, loading, error, onRetry }) {
             </h3>
 
             <p
-              className="mt-3 text-sm leading-[1.6] text-[#6B7280] transition-colors group-hover:text-[#DC2626]"
+              className="mt-3 text-sm leading-[1.6] text-[#6B7280] transition-colors group-hover:text-[#0071FA]"
               style={{
                 display: "-webkit-box",
                 WebkitLineClamp: 3,
@@ -116,7 +129,7 @@ export function NewsCardGrid({ items, loading, error, onRetry }) {
               href={item.link}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex rounded-full border border-[#D1D5DB] px-4 py-2 text-sm font-medium text-[#111827] transition hover:border-[#DC2626] hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+              className="mt-5 inline-flex rounded-full border border-[#D1D5DB] px-4 py-2 text-sm font-medium text-[#111827] transition hover:border-[#0071FA] hover:bg-[#DBEAFE] hover:text-[#0071FA]"
             >
               Lihat Detail
             </a>

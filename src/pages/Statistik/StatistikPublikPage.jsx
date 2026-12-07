@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -306,7 +305,7 @@ export default function StatistikPublikPage() {
       {
         key: "stunting",
         label: "Stunting",
-        color: "#0071FA",
+        color: "#10B981",
         unit: "balita",
         data: data.stunting,
         valueGetter: (item) =>
@@ -315,7 +314,7 @@ export default function StatistikPublikPage() {
       {
         key: "kemiskinan",
         label: "Kemiskinan",
-        color: "#0056D6",
+        color: "#F59E0B",
         unit: "penduduk",
         data: data.kemiskinan,
         valueGetter: (item) =>
@@ -325,7 +324,7 @@ export default function StatistikPublikPage() {
       {
         key: "putus-sekolah",
         label: "Putus Sekolah",
-        color: "#60A5FA",
+        color: "#EF4444",
         unit: "kasus",
         data: data.putusSekolah,
         valueGetter: getPutusSekolahValue,
@@ -540,9 +539,10 @@ export default function StatistikPublikPage() {
                         onClick={() =>
                           setSelectedComparison(option.key)
                         }
+                        style={active ? { backgroundColor: option.color } : undefined}
                         className={`rounded-lg px-4 py-2.5 text-xs font-bold transition-all ${
                           active
-                            ? "bg-[#0071FA] text-white shadow-sm"
+                            ? "text-white shadow-sm"
                             : "border border-slate-200 bg-white text-slate-600 hover:border-[#0071FA] hover:bg-[#0071FA]/5 hover:text-[#0071FA]"
                         }`}
                       >
@@ -587,7 +587,7 @@ export default function StatistikPublikPage() {
                   }
                   secondaryColor={
                     selectedComparisonConfig?.color ||
-                    "#0056D6"
+                    "#EF4444"
                   }
                   secondaryUnit={
                     selectedComparisonConfig?.unit || ""

@@ -8,8 +8,8 @@ import { useParams, useNavigate } from "react-router-dom";
 const statusConfig = {
   Diajukan: { label: "Diajukan", class: "border-slate-200 bg-white text-slate-800", icon: "📨", progress: 25 },
   Diverifikasi: { label: "Diverifikasi", class: "border-slate-300 bg-slate-100 text-slate-800", icon: "🔍", progress: 50 },
-  Diproses: { label: "Diproses", class: "border-red-200 bg-red-50 text-red-700", icon: "⚙️", progress: 75 },
-  Selesai: { label: "Selesai", class: "border-black bg-black text-white", icon: "✅", progress: 100 },
+  Diproses: { label: "Diproses", class: "border-blue-200 bg-blue-50 text-blue-700", icon: "⚙️", progress: 75 },
+  Selesai: { label: "Selesai", class: "border-[#0071fa] bg-[#0071fa] text-white", icon: "✅", progress: 100 },
   Ditolak: { label: "Ditolak", class: "border-red-200 bg-red-50 text-red-700", icon: "❌", progress: 0 },
 };
 
@@ -253,7 +253,7 @@ export default function ReportDetailPage() {
           .print-value { color: #0f172a !important; font-size: 11px !important; }
           .print-muted { color: #64748b !important; }
           .print-progress { background: #e5e7eb !important; }
-          .print-progress-fill { background: #111827 !important; }
+          .print-progress-fill { background: #0071fa !important; }
           .print-no-break { break-inside: avoid; page-break-inside: avoid; }
           a { color: #0f172a !important; text-decoration: none !important; }
         }
@@ -278,7 +278,7 @@ export default function ReportDetailPage() {
             </button>
           </div>
 
-          <section className="print-card rounded-[30px] border border-slate-200 bg-[#111827] p-6 text-white shadow-[0_18px_50px_rgba(15,23,42,0.08)]">
+          <section className="print-card rounded-[30px] border border-[#0071fa] bg-[#0071fa] p-6 text-white shadow-[0_18px_50px_rgba(0,113,250,0.18)]">
             <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{cfg.icon}</span>
@@ -294,8 +294,8 @@ export default function ReportDetailPage() {
             </div>
             <div>
               <div className="mb-2 flex justify-between text-sm text-slate-300"><span>Progress</span><b className="text-white">{cfg.progress}%</b></div>
-              <div className="print-progress h-3 overflow-hidden rounded-full bg-white/10">
-                <div style={{ width: `${cfg.progress}%` }} className="print-progress-fill h-full rounded-full bg-[#dc2626]" />
+              <div className="print-progress h-3 overflow-hidden rounded-full bg-white/30">
+                <div style={{ width: `${cfg.progress}%` }} className="print-progress-fill h-full rounded-full bg-[#93c5fd]" />
               </div>
               <div className="mt-2 flex justify-between text-[10px] text-slate-300"><span>Diajukan</span><span>Diverifikasi</span><span>Diproses</span><span>Selesai</span></div>
             </div>
