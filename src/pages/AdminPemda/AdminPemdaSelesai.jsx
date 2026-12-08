@@ -93,9 +93,9 @@ export default function AdminPemdaSelesai() {
 
   return (
     <AdminPemdaLayout>
-      <div className="relative min-h-screen bg-white px-4 pb-12 pt-24 lg:px-8 lg:pt-10">
+<div className="relative min-h-screen w-full bg-white px-4 pb-12 pt-24 lg:px-6 lg:pt-10">
 
-        <div className="relative mx-auto max-w-[1200px]">
+        <div className="relative w-full max-w-none">
           <Reveal>
             <div className="rounded-[30px] border border-white/80 bg-gradient-to-br from-[#155EEF] via-[#2563EB] to-[#08A7E8] p-6 text-white shadow-[0_25px_70px_rgba(21,94,239,0.18)] sm:p-8">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

@@ -394,7 +394,7 @@ export default function AdminPemdaLayout({ children }) {
             MAIN CONTENT
         ====================================================== */}
 
-        <main className="relative min-h-screen w-full lg:ml-[280px]">
+        <main className="relative min-h-screen min-w-0 flex-1 lg:ml-[280px]">
 
           {/* Top blue ambient glow */}
           <div className="pointer-events-none absolute left-[15%] top-[-100px] h-[300px] w-[500px] rounded-full bg-blue-400/10 blur-[100px]" />

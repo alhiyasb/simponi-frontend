@@ -506,8 +506,8 @@ function PenangananList() {
 
   return (
     <AdminPemdaLayout>
-      <div className="min-h-screen bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+<div className="min-h-screen bg-slate-50 w-full">
+  <div className="w-full max-w-none px-4 py-6 sm:px-6 lg:px-8">
 
           {/* HERO */}
           <Reveal>
@@ -982,8 +982,8 @@ function PenangananDetail({ reportId }) {
 
   return (
     <AdminPemdaLayout>
-      <div className="min-h-screen bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+<div className="min-h-screen bg-slate-50 w-full">
+  <div className="w-full max-w-none px-4 py-6 sm:px-6 lg:px-8">
 
           {/* HEADER */}
           <Reveal>

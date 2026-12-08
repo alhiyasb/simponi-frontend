@@ -47,14 +47,14 @@ export default function AdminPemdaProfil() {
 
   return (
     <AdminPemdaLayout>
-      <div className="relative min-h-screen bg-white">
+      <div className="relative min-h-screen w-full bg-white">
 
         
         {/* =====================================================
             CONTENT
         ====================================================== */}
 
-        <div className="relative mx-auto max-w-[1250px] px-4 pb-12 pt-24 sm:px-6 lg:px-8 lg:pt-10">
+        <div className="relative w-full max-w-none px-4 pb-12 pt-24 sm:px-6 lg:px-8 lg:pt-10">
 
           {/* =================================================
               HEADER
