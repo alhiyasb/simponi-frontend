@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
-import { getReportDetail } from "../../services/api";
+import { API_BASE_URL, getReportDetail } from "../../services/api";
 import { useParams, useNavigate } from "react-router-dom";
 
 const statusConfig = {
@@ -85,9 +85,7 @@ function getFileUrl(file) {
     return rawValue;
   }
 
-  const apiBase = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api")
-    .replace(/\/+$/, "");
-  const backendRoot = apiBase.replace(/\/api$/, "");
+  const backendRoot = API_BASE_URL.replace(/\/api$/, "");
   const normalized = rawValue.replace(/^\/+/, "").replace(/\\/g, "/");
   const cleanValue = normalized.startsWith("api/") ? normalized.slice(4) : normalized;
 

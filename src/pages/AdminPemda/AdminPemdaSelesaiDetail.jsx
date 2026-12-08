@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 
 import AdminPemdaLayout from "../../components/admin/AdminPemdaLayout";
-import { getReportDetail } from "../../services/api";
+import { API_BASE_URL, getReportDetail } from "../../services/api";
 
 // ======================================================
 // HELPER ANIMASI
@@ -152,12 +152,7 @@ function InfoItem({ label, value }) {
 function getFileUrl(file) {
   if (!file) return null;
 
-  const backendRoot = (
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://localhost:8000/api"
-  )
-    .replace(/\/+$/, "")
-    .replace(/\/api$/, "");
+  const backendRoot = API_BASE_URL.replace(/\/api$/, "");
 
   const toAbsoluteUrl = (value) => {
     if (!value) return null;

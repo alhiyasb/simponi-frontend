@@ -8,6 +8,14 @@ Start the backend API on `127.0.0.1:8000`, then run the frontend with `npm run d
 The Vite development proxy forwards `/api` requests to that backend. To use a
 different backend host, set `VITE_API_PROXY_TARGET` in `.env`.
 
+## Vercel deployment
+
+The production build uses the deployed SIMPONI backend by default. In the
+frontend Vercel project, set `VITE_API_BASE_URL` to
+`https://simponi-fcpti561m-purimutia09-3784.vercel.app/api` for Production and
+Preview, then redeploy. This value must include `/api`; Vite embeds it during
+the build. Local development continues to use the `/api` Vite proxy.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import AdminPemdaLayout from "../../components/admin/AdminPemdaLayout";
-import { getReportDetail, updateReport } from "../../services/api";
+import {
+  API_BASE_URL,
+  getReportDetail,
+  updateReport,
+} from "../../services/api";
 
 /* =========================================================
    HELPERS
@@ -113,11 +117,7 @@ function getFileUrl(filePath) {
     return filePath;
   }
 
-  const apiBase =
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://localhost:8000/api";
-
-  const backendBase = apiBase.replace(/\/api\/?$/, "");
+  const backendBase = API_BASE_URL.replace(/\/api\/?$/, "");
 
   const cleanPath = filePath.replace(/^\/+/, "");
 

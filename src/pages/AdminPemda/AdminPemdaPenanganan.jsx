@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 
 import AdminPemdaLayout from "../../components/admin/AdminPemdaLayout";
 import {
+  API_BASE_URL,
   getReports,
   getReportDetail,
   updateReport,
@@ -133,12 +134,7 @@ function InfoItem({ label, value }) {
 function getFileUrl(file) {
   if (!file) return null;
 
-  const backendRoot = (
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://localhost:8000/api"
-  )
-    .replace(/\/+$/, "")
-    .replace(/\/api$/, "");
+  const backendRoot = API_BASE_URL.replace(/\/api$/, "");
 
   const toAbsoluteUrl = (value) => {
     if (!value) return null;

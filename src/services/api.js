@@ -3,15 +3,12 @@
    BASE URL
 ========================================================= */
 
-/*
-  .env:
+const DEFAULT_API_BASE_URL = import.meta.env.DEV
+  ? "/api"
+  : "https://simponi-fcpti561m-purimutia09-3784.vercel.app/api";
 
-  VITE_API_BASE_URL=https://pulmonary-stained-catnip.ngrok-free.dev/api
-*/
-
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  "/api"
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
 ).replace(/\/+$/, "");
 
 const BASE_URL_V1 =
