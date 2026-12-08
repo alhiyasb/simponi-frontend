@@ -3,15 +3,12 @@
    BASE URL
 ========================================================= */
 
-/*
-  .env:
+const DEFAULT_API_BASE_URL = import.meta.env.DEV
+  ? "/api"
+  : "https://simponi-fcpti561m-purimutia09-3784.vercel.app/api";
 
-  VITE_API_BASE_URL=https://pulmonary-stained-catnip.ngrok-free.dev/api
-*/
-
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  "http://localhost:8000/api"
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
 ).replace(/\/+$/, "");
 
 const BASE_URL_V1 =
@@ -20,6 +17,7 @@ const BASE_URL_V1 =
 const AUTH_BASE_URL = BASE_URL_V1 + "/auth";
 const STATISTIK_BASE_URL = BASE_URL_V1 + "/statistik";
 const REPORTS_BASE_URL = BASE_URL_V1 + "/reports";
+const NEWS_BASE_URL = BASE_URL_V1 + "/news";
 
 /* Wajib untuk ngrok versi gratis */
 const NGROK_HEADERS = {
@@ -680,7 +678,7 @@ async function fetchStatistik(endpoint, params = {}) {
    STATISTIK - RAW
 ========================================================= */
 
-async function fetchStatistikRaw(endpoint, params = {}) {
+async function fetchStatistikRaw(endpoint, params = {}, options = {}) {
   const response = await fetch(
     buildStatistikUrl(endpoint, params),
     {
@@ -689,6 +687,7 @@ async function fetchStatistikRaw(endpoint, params = {}) {
         Accept: "application/json",
         ...NGROK_HEADERS,
       },
+      signal: options.signal,
     }
   );
 
@@ -704,12 +703,51 @@ async function fetchStatistikRaw(endpoint, params = {}) {
    STATISTIK ENDPOINTS
 ========================================================= */
 
+export async function getNews({ limit = 6 } = {}) {
+  const searchParams = new URLSearchParams({ limit: String(limit) });
+  const response = await fetch(`${NEWS_BASE_URL}?${searchParams}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      ...NGROK_HEADERS,
+    },
+  });
+
+  const payload = await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(payload, "Gagal memuat berita."));
+  }
+
+  if (Array.isArray(payload)) {
+    return payload;
+  }
+
+  return Array.isArray(payload?.items) ? payload.items : [];
+}
+
+export async function getFAQs() {
+  const response = await fetch(`${BASE_URL_V1}/faqs`, {
+    headers: {
+      Accept: "application/json",
+      ...NGROK_HEADERS,
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(data, "Gagal memuat Pusat Bantuan."));
+  }
+
+  return Array.isArray(data) ? data : [];
+}
+
 export async function getPernikahanDini(params) {
   return fetchStatistik("pernikahan-dini", params);
 }
 
-export async function getPetaPernikahanDini({ tahun } = {}) {
-  return fetchStatistikRaw("peta-pernikahan-dini", { tahun });
+export async function getPetaPernikahanDini({ tahun, signal } = {}) {
+  return fetchStatistikRaw("peta-pernikahan-dini", { tahun }, { signal });
 }
 
 export async function getPutusSekolah(params) {
@@ -748,6 +786,51 @@ export async function getRingkasan(params) {
 /* =========================================================
    ADMIN PEMPROV - MANAJEMEN PETUGAS
 ========================================================= */
+
+/* FAQ MANAGEMENT */
+export async function getAdminFAQs() {
+  const response = await authFetch(`${BASE_URL_V1}/admin/faqs`);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(data, "Gagal mengambil daftar FAQ."));
+  }
+
+  return Array.isArray(data) ? data : [];
+}
+
+export async function saveAdminFAQ(payload, id = null) {
+  const response = await authFetch(
+    id
+      ? `${BASE_URL_V1}/admin/faqs/${id}`
+      : `${BASE_URL_V1}/admin/faqs`,
+    {
+      method: id ? "PUT" : "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    }
+  );
+  const data = response.status === 204 ? null : await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(data, "Gagal menyimpan FAQ."));
+  }
+
+  return data;
+}
+
+export async function deleteAdminFAQ(id) {
+  const response = await authFetch(`${BASE_URL_V1}/admin/faqs/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(getErrorMessage(data, "Gagal menghapus FAQ."));
+  }
+}
 
 /* GET /api/v1/admin/officers */
 export async function getAdminOfficers() {

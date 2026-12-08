@@ -122,26 +122,14 @@ export default function AdminPemdaLaporan() {
     };
   }, []);
 
-  /*
-   * Halaman Laporan hanya menampilkan laporan
-   * yang baru masuk dari masyarakat.
-   *
-   * Proses penanganan dilakukan di halaman Penanganan.
-   */
-  const incomingReports = useMemo(() => {
-    return reports.filter(
-      (report) => report?.status === "Diajukan"
-    );
-  }, [reports]);
-
   const filteredReports = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
     if (!keyword) {
-      return incomingReports;
+      return reports;
     }
 
-    return incomingReports.filter((report) => {
+    return reports.filter((report) => {
       const searchableText = [
         report?.id,
         report?.pelapor_nama,
@@ -159,40 +147,37 @@ export default function AdminPemdaLaporan() {
 
       return searchableText.includes(keyword);
     });
-  }, [incomingReports, search]);
+  }, [reports, search]);
 
   return (
     <AdminPemdaLayout>
-      <div className="min-h-screen bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="bg-slate-50">
+        <div className="w-full px-4 py-4 sm:px-6 lg:px-8">
 
           {/* HEADER */}
           <Reveal>
-            <div className="mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#155DFC] via-[#2563EB] to-[#0F3FAE] p-6 text-white shadow-xl shadow-blue-100 sm:p-8">
+            <div className="mb-4 overflow-hidden rounded-3xl bg-gradient-to-br from-[#155DFC] via-[#2563EB] to-[#0F3FAE] p-5 text-white shadow-xl shadow-blue-100 sm:p-6">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-emerald-300" />
-                    Inbox Laporan
-                  </div>
+            
 
                   <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                     Laporan Masyarakat
                   </h1>
 
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-blue-100 sm:text-base">
-                    Menampilkan laporan yang baru diajukan oleh
-                    masyarakat dan menunggu untuk ditangani.
+                    Menampilkan seluruh laporan masyarakat beserta
+                    status penanganannya.
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-white/20 bg-white/10 px-6 py-5 backdrop-blur-sm">
                   <p className="text-sm text-blue-100">
-                    Laporan Masuk
+                    Total Laporan
                   </p>
 
                   <p className="mt-1 text-3xl font-bold">
-                    {incomingReports.length}
+                    {reports.length}
                   </p>
                 </div>
               </div>
@@ -201,16 +186,16 @@ export default function AdminPemdaLaporan() {
 
           {/* SUMMARY */}
           <Reveal delay={0.05}>
-            <div className="mb-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="mb-4 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-slate-500">
-                      Total Laporan Masuk
+                      Total Laporan
                     </p>
 
                     <p className="mt-2 text-3xl font-bold text-slate-900">
-                      {incomingReports.length}
+                      {reports.length}
                     </p>
                   </div>
 
@@ -220,7 +205,7 @@ export default function AdminPemdaLaporan() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-slate-500">
@@ -242,7 +227,7 @@ export default function AdminPemdaLaporan() {
 
           {/* SEARCH */}
           <Reveal delay={0.1}>
-            <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
               <div className="relative">
                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">
                   🔎
@@ -291,7 +276,7 @@ export default function AdminPemdaLaporan() {
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-500">
-                  Laporan yang masuk dari masyarakat.
+                  Semua laporan di wilayah Anda, dari pengajuan hingga selesai atau ditolak.
                 </p>
               </div>
 
@@ -316,8 +301,7 @@ export default function AdminPemdaLaporan() {
                   </h3>
 
                   <p className="mt-1 max-w-md text-sm text-slate-500">
-                    Belum ada laporan masyarakat yang sesuai
-                    dengan pencarian.
+                    Belum ada laporan masyarakat yang sesuai dengan filter saat ini.
                   </p>
                 </div>
               ) : (
@@ -401,13 +385,14 @@ export default function AdminPemdaLaporan() {
 
                           <td className="px-6 py-5 text-right">
                             <Link
-                              to="/admin/pemda/penanganan"
-                              state={{
-                                selectedReportId: report.id,
-                              }}
+                              to={
+                                report.status === "Selesai"
+                                  ? `/admin/pemda/selesai/${report.id}`
+                                  : `/admin/pemda/penanganan/${report.id}`
+                              }
                               className="inline-flex items-center gap-2 rounded-xl bg-[#155DFC] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 hover:shadow-md"
                             >
-                              Detail
+                              Lihat detail
                               <span>→</span>
                             </Link>
                           </td>
@@ -503,13 +488,14 @@ export default function AdminPemdaLaporan() {
                   </div>
 
                   <Link
-                    to="/admin/pemda/penanganan"
-                    state={{
-                      selectedReportId: report.id,
-                    }}
+                    to={
+                      report.status === "Selesai"
+                        ? `/admin/pemda/selesai/${report.id}`
+                        : `/admin/pemda/penanganan/${report.id}`
+                    }
                     className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#155DFC] px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
                   >
-                    Lihat di Penanganan
+                    Lihat detail
                     <span>→</span>
                   </Link>
                 </motion.div>

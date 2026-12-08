@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 
 import AdminPemdaLayout from "../../components/admin/AdminPemdaLayout";
 import {
+  API_BASE_URL,
   getReports,
   getReportDetail,
   updateReport,
@@ -133,12 +134,7 @@ function InfoItem({ label, value }) {
 function getFileUrl(file) {
   if (!file) return null;
 
-  const backendRoot = (
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://localhost:8000/api"
-  )
-    .replace(/\/+$/, "")
-    .replace(/\/api$/, "");
+  const backendRoot = API_BASE_URL.replace(/\/api$/, "");
 
   const toAbsoluteUrl = (value) => {
     if (!value) return null;
@@ -506,18 +502,15 @@ function PenangananList() {
 
   return (
     <AdminPemdaLayout>
-      <div className="min-h-screen bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+<div className="min-h-screen bg-slate-50 w-full">
+  <div className="w-full max-w-none px-4 py-6 sm:px-6 lg:px-8">
 
           {/* HERO */}
           <Reveal>
             <div className="mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#155DFC] via-[#2563EB] to-[#0F3FAE] p-6 text-white shadow-xl shadow-blue-100 sm:p-8">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-emerald-300" />
-                    Pusat Penanganan
-                  </div>
+                 
 
                   <h1 className="text-2xl font-bold sm:text-3xl">
                     Penanganan Laporan
@@ -985,8 +978,8 @@ function PenangananDetail({ reportId }) {
 
   return (
     <AdminPemdaLayout>
-      <div className="min-h-screen bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+<div className="min-h-screen bg-slate-50 w-full">
+  <div className="w-full max-w-none px-4 py-6 sm:px-6 lg:px-8">
 
           {/* HEADER */}
           <Reveal>

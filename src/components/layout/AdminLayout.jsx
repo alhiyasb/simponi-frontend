@@ -18,6 +18,11 @@ const menuItems = [
     icon: '♙',
   },
   {
+    label: 'Manajemen FAQ',
+    path: '/admin/pemprov/faq',
+    icon: '?',
+  },
+  {
     label: 'Ekspor Data',
     path: '/admin/pemprov/ekspor',
     icon: '⇩',
