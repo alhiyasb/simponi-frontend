@@ -36,8 +36,8 @@ const cardLinkLabel = ["Lapor Sekarang", "Tracking Sekarang", "Lihat Sekarang"];
 
 export default function ServiceSection() {
   return (
-    <section id="layanan" className="bg-white py-18">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-5">
+    <section id="layanan" className="bg-white py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -45,11 +45,10 @@ export default function ServiceSection() {
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="mx-auto max-w-3xl text-center"
           >
-           
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-[#0071fa] lg:text-5xl">
+            <h2 className="text-2xl font-black leading-tight tracking-tight text-[#0071fa] sm:text-3xl md:text-4xl lg:mt-4 lg:text-5xl">
               Solusi digital yang lebih mudah, lebih aman, dan lebih transparan.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5F5F5F] lg:text-lg">
+            <p className="mt-3 text-sm leading-relaxed text-[#5F5F5F] sm:mt-5 sm:text-base lg:text-lg">
               Satu platform digital untuk membantu masyarakat melaporkan, memantau, dan
               mendapatkan informasi secara mudah dan akuntabel.
             </p>
@@ -57,7 +56,7 @@ export default function ServiceSection() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
             {services.map((service, index) => (
               <motion.article
                 key={service.title}
@@ -69,10 +68,11 @@ export default function ServiceSection() {
                   ease: "easeOut",
                 }}
                 whileHover={{ y: -8, scale: 1.01 }}
-                className="group flex h-[360px] flex-col overflow-hidden rounded-[18px] border border-[#D9D9D9] bg-white transition-all duration-200 hover:border-[#0071fa]"
+                whileTap={{ scale: 0.99 }}
+                className="group flex h-full min-h-[280px] flex-col overflow-hidden rounded-2xl border border-[#D9D9D9] bg-white transition-colors duration-200 hover:border-[#0071fa] active:border-[#0071fa] sm:min-h-[340px] sm:rounded-[18px]"
               >
                 <div
-                  className="relative h-[80px] w-full bg-cover bg-center"
+                  className="relative h-[72px] w-full shrink-0 bg-cover bg-center sm:h-[80px]"
                   style={{
                     backgroundImage: `linear-gradient(rgba(18, 18, 18, 0.35), rgba(18, 18, 18, 0.35)), url(${service.image})`,
                     backgroundSize: "cover",
@@ -80,36 +80,33 @@ export default function ServiceSection() {
                   }}
                 />
 
-                <div className="relative flex flex-1 flex-col px-4 pb-6 pt-0 sm:px-5">
-                  <div className="mt-[-36px] flex items-center">
-                    <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full border border-[#E8E8E8] bg-white text-3xl shadow-[0_8px_18px_rgba(15,23,42,0.08)]">
+                <div className="relative flex flex-1 flex-col px-4 pb-5 pt-0 sm:px-5 sm:pb-6">
+                  <div className="-mt-8 flex items-center sm:-mt-9">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#E8E8E8] bg-white text-2xl shadow-[0_8px_18px_rgba(15,23,42,0.08)] sm:h-[72px] sm:w-[72px] sm:text-3xl">
                       {service.icon}
                     </div>
                   </div>
 
-                  <div className="mt-5 flex-1">
-                    <h3 className="text-[17px] font-semibold leading-tight text-[#222222] transition-colors duration-200 group-hover:text-[#0071fa]">
+                  <div className="mt-4 flex-1 sm:mt-5">
+                    <h3 className="text-base font-semibold leading-tight text-[#222222] transition-colors duration-200 group-hover:text-[#0071fa] sm:text-[17px]">
                       {service.title}
                     </h3>
-                    <p
-                      className="mt-3 text-sm leading-[1.6] text-[#777777]"
-                      style={{
-                        display: "-webkit-box",
-                        WebkitLineClamp: 4,
-                        WebkitBoxOrient: "vertical",
-                        overflow: "hidden",
-                      }}
-                    >
+                    <p className="mt-2.5 text-xs leading-[1.65] text-[#777777] sm:mt-3 sm:text-sm">
                       {service.description}
                     </p>
                   </div>
 
                   <Link
                     to={service.to}
-                    className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#1E3A5F] transition-all duration-200 hover:text-[#0071fa]"
+                    className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-[#1E3A5F] transition-colors duration-200 hover:text-[#0071fa] sm:pt-5"
                   >
                     <span>{cardLinkLabel[index]}</span>
-                    <span aria-hidden="true">→</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
                   </Link>
                 </div>
               </motion.article>

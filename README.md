@@ -12,7 +12,7 @@ different backend host, set `VITE_API_PROXY_TARGET` in `.env`.
 
 The production build uses the deployed SIMPONI backend by default. In the
 frontend Vercel project, set `VITE_API_BASE_URL` to
-`https://simponi-fcpti561m-purimutia09-3784.vercel.app/api` for Production and
+`https://simponi-zeta.vercel.app/api` for Production and
 Preview, then redeploy. This value must include `/api`; Vite embeds it during
 the build. Local development continues to use the `/api` Vite proxy.
 
