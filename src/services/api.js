@@ -5,7 +5,7 @@
 
 const DEFAULT_API_BASE_URL = import.meta.env.DEV
   ? "/api"
-  : "https://simponi-fcpti561m-purimutia09-3784.vercel.app/api";
+  : "https://simponi-zeta.vercel.app/api";
 
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
