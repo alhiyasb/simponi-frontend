@@ -31,72 +31,154 @@ const HeroSection = () => {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 bg-gradient-to-br from-sky-700 via-blue-600 to-cyan-500">
+    <section className="relative overflow-hidden bg-gradient-to-br from-sky-700 via-blue-600 to-cyan-500 pt-24 pb-12 sm:pt-28 sm:pb-20">
       <motion.img
         src={heroImage}
         alt="Pernikahan Dini"
-        className="absolute right-0 top-0 h-full w-1/2 object-cover opacity-30 pointer-events-none"
-        {...(!reduce ? { animate: { x: [-12, 0, -12] }, transition: { duration: 12, repeat: Infinity } } : {})}
+        className="pointer-events-none absolute right-0 top-0 h-full w-full scale-105 object-cover opacity-20 lg:w-1/2 lg:opacity-30"
+        {...(!reduce
+          ? {
+              animate: { x: [-12, 0, -12] },
+              transition: { duration: 12, repeat: Infinity },
+            }
+          : {})}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <div className="flex items-start gap-6">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="SIMPONI" className="h-12 w-auto" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-6">
+          <Link to="/" className="flex shrink-0 items-center gap-3">
+            <img src={logo} alt="SIMPONI" className="h-10 w-auto sm:h-12" />
           </Link>
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-white/80">Lapor Cepat · Aman · Rahasia</h2>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-200 via-white to-yellow-200">Sistem Informasi</span>
-              <span className="block text-cyan-100 mt-1">Pelaporan dan Pelacakan Kasus</span>
+
+          <div className="w-full">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/80 sm:text-sm">
+              Lapor Cepat · Aman · Rahasia
+            </h2>
+            <h1 className="mt-2 text-2xl font-extrabold leading-tight text-white sm:mt-3 sm:text-4xl md:text-5xl lg:text-6xl">
+              <span className="bg-gradient-to-r from-cyan-200 via-white to-yellow-200 bg-clip-text text-transparent">
+                Sistem Informasi
+              </span>
+              <span className="mt-1 block text-cyan-100">
+                Pelaporan dan Pelacakan Kasus
+              </span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-white/90">SIMPONI membantu warga melaporkan indikasi pernikahan dini dan menghubungkan kasus ke pendampingan yang sesuai. Tindakan cepat sangat membantu pendidikan, kesehatan, dan keselamatan anak.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:mt-4 sm:text-base">
+              SIMPONI membantu warga melaporkan indikasi pernikahan dini dan
+              menghubungkan kasus ke pendampingan yang sesuai. Tindakan cepat
+              sangat membantu pendidikan, kesehatan, dan keselamatan anak.
+            </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link to="/pelaporan" className="inline-flex items-center px-6 py-3 rounded-full bg-white text-blue-700 font-semibold shadow-lg">Ajukan Laporan →</Link>
-              <button className="px-5 py-3 rounded-full border border-white/40 text-white hover:bg-white/10">Lihat Data</button>
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Link
+                to="/pelaporan"
+                className="inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-blue-700 shadow-lg transition hover:bg-blue-50 active:scale-[0.99] sm:w-auto sm:text-base"
+              >
+                Ajukan Laporan →
+              </Link>
+              <button
+                type="button"
+                className="w-full rounded-full border border-white/40 px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-white/10 active:scale-[0.99] sm:w-auto sm:text-base"
+              >
+                Lihat Data
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <motion.div className="rounded-xl bg-white/10 p-4" {...(!reduce ? { whileHover: { scale: 1.03 }, transition: { type: 'spring', stiffness: 260 } } : {})}>
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:col-span-2">
+            <motion.div
+              className="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-xs"
+              {...(!reduce
+                ? {
+                    whileHover: { scale: 1.03 },
+                    transition: { type: "spring", stiffness: 260 },
+                  }
+                : {})}
+            >
               <div className="flex items-center gap-3">
-                <img src={iconReport} alt="report" className="h-8 w-8" />
-                <p className="text-sm text-white/80">Jumlah kasus terlapor (tahun berjalan)</p>
+                <img
+                  src={iconReport}
+                  alt="report"
+                  className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+                />
+                <p className="text-xs leading-snug text-white/85 sm:text-sm">
+                  Jumlah kasus terlapor (tahun berjalan)
+                </p>
               </div>
-              <p className="mt-2 text-2xl font-bold text-white"><Count value={1250} /></p>
+              <p className="mt-2.5 text-xl font-bold text-white sm:text-2xl">
+                <Count value={1250} />
+              </p>
             </motion.div>
-            <motion.div className="rounded-xl bg-white/10 p-4" {...(!reduce ? { whileHover: { scale: 1.03 }, transition: { type: 'spring', stiffness: 260 } } : {})}>
+
+            <motion.div
+              className="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-xs"
+              {...(!reduce
+                ? {
+                    whileHover: { scale: 1.03 },
+                    transition: { type: "spring", stiffness: 260 },
+                  }
+                : {})}
+            >
               <div className="flex items-center gap-3">
-                <img src={iconHeart} alt="handled" className="h-8 w-8" />
-                <p className="text-sm text-white/80">Jumlah kasus tertangani/didampingi</p>
+                <img
+                  src={iconHeart}
+                  alt="handled"
+                  className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+                />
+                <p className="text-xs leading-snug text-white/85 sm:text-sm">
+                  Jumlah kasus tertangani/didampingi
+                </p>
               </div>
-              <p className="mt-2 text-2xl font-bold text-white"><Count value={890} /></p>
+              <p className="mt-2.5 text-xl font-bold text-white sm:text-2xl">
+                <Count value={890} />
+              </p>
             </motion.div>
-            <motion.div className="rounded-xl bg-white/10 p-4" {...(!reduce ? { whileHover: { scale: 1.03 }, transition: { type: 'spring', stiffness: 260 } } : {})}>
+
+            <motion.div
+              className="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-xs"
+              {...(!reduce
+                ? {
+                    whileHover: { scale: 1.03 },
+                    transition: { type: "spring", stiffness: 260 },
+                  }
+                : {})}
+            >
               <div className="flex items-center gap-3">
-                <img src={iconMap} alt="map" className="h-8 w-8" />
-                <p className="text-sm text-white/80">Sebaran wilayah (tertinggi)</p>
+                <img
+                  src={iconMap}
+                  alt="map"
+                  className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+                />
+                <p className="text-xs leading-snug text-white/85 sm:text-sm">
+                  Sebaran wilayah (tertinggi)
+                </p>
               </div>
-              <p className="mt-2 text-2xl font-bold text-white">Kab. X, Kab. Y</p>
+              <p className="mt-2.5 text-xl font-bold text-white sm:text-2xl">
+                Kab. X, Kab. Y
+              </p>
             </motion.div>
           </div>
 
-          <aside className="rounded-2xl bg-white/10 p-5 backdrop-blur-sm text-white">
-            <h3 className="font-semibold">Apa itu Pernikahan Dini</h3>
-            <p className="mt-2 text-sm text-white/80">Pernikahan dini adalah pernikahan yang terjadi pada usia di bawah batas yang ditetapkan oleh hukum; pelaporan membantu intervensi dan perlindungan anak.</p>
-            <hr className="my-3 border-white/10" />
-            <h4 className="font-semibold">Dampak</h4>
-            <ul className="mt-2 text-sm text-white/80 list-disc ml-5">
+          <aside className="rounded-2xl border border-white/15 bg-white/10 p-4 text-white backdrop-blur-sm sm:p-5">
+            <h3 className="text-base font-semibold">Apa itu Pernikahan Dini</h3>
+            <p className="mt-2 text-xs leading-relaxed text-white/85 sm:text-sm">
+              Pernikahan dini adalah pernikahan yang terjadi pada usia di bawah
+              batas yang ditetapkan oleh hukum; pelaporan membantu intervensi
+              dan perlindungan anak.
+            </p>
+            <hr className="my-3 border-white/15" />
+            <h4 className="text-sm font-semibold sm:text-base">Dampak</h4>
+            <ul className="ml-4 mt-2 list-disc space-y-1 text-xs text-white/85 sm:ml-5 sm:text-sm">
               <li>Kesehatan: risiko komplikasi kehamilan remaja</li>
               <li>Pendidikan: risiko putus sekolah</li>
               <li>Psikososial: tekanan dan stigma</li>
             </ul>
-            <hr className="my-3 border-white/10" />
-            <p className="text-xs text-white/70">Sumber data: Dinas/Perda (contoh). Perbarui sumber pada produksi.</p>
+            <hr className="my-3 border-white/15" />
+            <p className="text-[11px] leading-normal text-white/70 sm:text-xs">
+              Sumber data: Dinas/Perda (contoh). Perbarui sumber pada produksi.
+            </p>
           </aside>
         </div>
       </div>
